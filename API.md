@@ -114,6 +114,8 @@ With 200 responses:
   "created_at": "2017-05-18 00:03:04 UTC",
   "updated_at": "2017-05-18 00:03:04 UTC"
 }
+```
+```
 {
   "id": 2,
   "request": "/v1/requests/30d76061-b761-438f-a996-17893001fd35",
@@ -122,6 +124,8 @@ With 200 responses:
   "created_at": "2017-05-18 00:03:04 UTC",
   "updated_at": "2017-05-18 00:03:04 UTC"
 }
+```
+```
 {
   "id": 3,
   "request": "/v1/requests/40d76061-b761-438f-a996-17893001fd36",
