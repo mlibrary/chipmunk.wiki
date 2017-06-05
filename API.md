@@ -89,20 +89,17 @@ None.
 ## GET /v1/queue/:id
 
 Return a specific queue item.  While the task the queue item represents
-is still processing, its status will be "PENDING".  
-
-Once the task is complete, requests to this endpoint will receive 303 with
-an appropriate location header to the created bag.
+is still processing, its status will be "PENDING".  Completed, successful tasks
+will have status "DONE", and will have a reference to the created bag. 
+Unsuccessful tasks will have status "FAILED", and an array of errors.
 
 ### Permissions
 * Admins can see any queue_item.
 * Users can only see their own.
 
 ### Return codes
-* 200 - While status == PENDING
+* 200 
 * 403 - User wanted a request they do not own, and is not admin.
-* 303 - The result when the task is complete. Includes Location header to
-        the bag /v1/bags/<bag_id>
 * 404
 * 401
 
@@ -114,6 +111,26 @@ With 200 responses:
   "id": 1,
   "request": "/v1/requests/20d76061-b761-438f-a996-17893001fd34",
   "status": "PENDING",
+  "created_at": "2017-05-18 00:03:04 UTC",
+  "updated_at": "2017-05-18 00:03:04 UTC"
+}
+{
+  "id": 2,
+  "request": "/v1/requests/30d76061-b761-438f-a996-17893001fd35",
+  "status": "DONE",
+  "bag": "/v1/bags/30d76061-b761-438f-a996-17893001fd35"
+  "created_at": "2017-05-18 00:03:04 UTC",
+  "updated_at": "2017-05-18 00:03:04 UTC"
+}
+{
+  "id": 3,
+  "request": "/v1/requests/40d76061-b761-438f-a996-17893001fd36",
+  "status": "FAILED",
+  "error": [
+    "error the first",
+    "another error",
+    "third error"
+  ],
   "created_at": "2017-05-18 00:03:04 UTC",
   "updated_at": "2017-05-18 00:03:04 UTC"
 }
